@@ -127,7 +127,10 @@ liste.innerHTML="";
 let veri=[];
 
 kisiler.forEach((k,i)=>{
-if(k.ad.toLowerCase().includes(q) || k.kategori.toLowerCase().includes(q)){
+let ad = (k.ad || k.isim || "").toLowerCase();
+let kategori = (k.kategori || "").toLowerCase();
+
+if(ad.includes(q) || kategori.includes(q)){
 if(ekran==="tum") veri.push({k,i,tur:""});
 if(ekran==="bugun"){
 if(gunFarki(k.dogum)===0) veri.push({k,i,tur:"Doğum günü"});
