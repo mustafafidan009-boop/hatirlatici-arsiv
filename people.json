@@ -1,0 +1,23 @@
+[
+  {
+    "ad": "Nazım Hikmet",
+    "dogum": "1902-01-15",
+    "olum": "1963-06-03",
+    "kategori": "Yazar / Şair",
+    "not": "Şair"
+  },
+  {
+    "ad": "Aziz Nesin",
+    "dogum": "1915-12-20",
+    "olum": "1995-07-06",
+    "kategori": "Yazar / Şair",
+    "not": "Yazar"
+  },
+  {
+    "ad": "Yaşar Kemal",
+    "dogum": "1923-10-06",
+    "olum": "2015-02-28",
+    "kategori": "Yazar / Şair",
+    "not": "Romancı"
+  }
+]
