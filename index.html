@@ -52,43 +52,28 @@ button{background:#0d6efd;color:white;cursor:pointer;font-weight:bold}
 <script>
 let ekran="tum";
 
-const baslangic=[
-["Nazım Hikmet","1902-01-15","1963-06-03","Yazar / Şair","Şair"],
-["Aziz Nesin","1915-12-20","1995-07-06","Yazar / Şair","Yazar"],
-["Yaşar Kemal","1923-10-06","2015-02-28","Yazar / Şair","Romancı"],
-["Orhan Kemal","1914-09-15","1970-06-02","Yazar / Şair","Yazar"],
-["Sabahattin Ali","1907-02-25","1948-04-02","Yazar / Şair","Yazar"],
-["Rıfat Ilgaz","1911-05-07","1993-07-07","Yazar / Şair","Yazar"],
-["Can Yücel","1926-08-21","1999-08-12","Yazar / Şair","Şair"],
-["Attilâ İlhan","1925-06-15","2005-10-10","Yazar / Şair","Şair"],
-["Uğur Mumcu","1942-08-22","1993-01-24","Gazeteci","Araştırmacı gazeteci"],
-["Ahmet Taner Kışlalı","1939-07-10","1999-10-21","Bilim İnsanı","Akademisyen"],
-["Türkan Saylan","1935-12-13","2009-05-18","Bilim İnsanı","Hekim"],
-["Muazzez İlmiye Çığ","1914-06-20","2024-11-17","Bilim İnsanı","Sümerolog"],
-["İlhan Selçuk","1925-03-11","2010-06-21","Gazeteci","Gazeteci"],
-["Abdi İpekçi","1929-08-09","1979-02-01","Gazeteci","Gazeteci"],
-["Hrant Dink","1954-09-15","2007-01-19","Gazeteci","Gazeteci"],
-["Zülfü Livaneli","1946-06-20","","Sanatçı","Müzisyen / Yazar"],
-["Selda Bağcan","1948-12-14","","Sanatçı","Müzisyen"],
-["Cem Karaca","1945-04-05","2004-02-08","Sanatçı","Müzisyen"],
-["Ruhi Su","1912-09-20","1985-09-20","Sanatçı","Halk müziği sanatçısı"],
-["Edip Akbayram","1950-12-29","2025-03-02","Sanatçı","Müzisyen"],
-["Fikret Kızılok","1946-11-10","2001-09-22","Sanatçı","Müzisyen"],
-["Barış Manço","1943-01-02","1999-02-01","Sanatçı","Müzisyen"],
-["Ahmet Kaya","1957-10-28","2000-11-16","Sanatçı","Müzisyen"],
-["Aşık Veysel","1894-10-25","1973-03-21","Sanatçı","Halk ozanı"],
-["Müjdat Gezen","1943-10-29","","Oyuncu / Tiyatrocu","Tiyatrocu"],
-["Genco Erkal","1938-03-28","2024-07-31","Oyuncu / Tiyatrocu","Tiyatrocu"],
-["Rutkay Aziz","1947-05-16","","Oyuncu / Tiyatrocu","Oyuncu"],
-["Tarık Akan","1949-12-13","2016-09-16","Oyuncu / Tiyatrocu","Oyuncu"],
-["Yılmaz Güney","1937-04-01","1984-09-09","Oyuncu / Tiyatrocu","Sinemacı"],
-["Kemal Sunal","1944-11-10","2000-07-03","Oyuncu / Tiyatrocu","Oyuncu"]
-];
+let kisiler = JSON.parse(localStorage.getItem("kisiler")) || [];
 
-let kisiler=JSON.parse(localStorage.getItem("kisiler"));
-if(!kisiler){
-kisiler=baslangic.map(x=>({ad:x[0],dogum:x[1],olum:x[2],kategori:x[3],not:x[4]}));
-kaydet();
+async function veriYukle(){
+  if(kisiler.length === 0){
+    try{
+      const cevap = await fetch("people.json");
+      const veri = await cevap.json();
+      kisiler = veri;
+      kaydet();
+      goster();
+    }catch(e){
+      console.error("people.json yüklenemedi", e);
+      kisiler = [];
+     veriYukle();
+    }
+  }else{
+    goster();
+  }
+}
+
+function kaydet(){
+  localStorage.setItem("kisiler", JSON.stringify(kisiler));
 }
 
 function kaydet(){localStorage.setItem("kisiler",JSON.stringify(kisiler));}
