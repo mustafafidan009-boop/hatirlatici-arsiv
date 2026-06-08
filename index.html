@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hatırlatıcı Arşiv</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#111;
+    color:white;
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+}
+
+.card{
+    background:#1e1e1e;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:10px;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:10px;
+    border-radius:8px;
+    border:none;
+}
+
+button{
+    background:#0d6efd;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:.9;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📚 Hatırlatıcı Arşiv</h1>
+
+<div class="card">
+<h2>Kişi Ekle</h2>
+
+<input id="isim" placeholder="Ad Soyad">
+
+<input id="dogum" type="date">
+
+<input id="olum" type="date">
+
+<select id="kategori">
+<option>Sanatçı</option>
+<option>Siyasetçi</option>
+<option>Bilim İnsanı</option>
+<option>Aile Büyüğü</option>
+<option>Özel Kişi</option>
+</select>
+
+<button onclick="ekle()">Kaydet</button>
+</div>
+
+<div class="card">
+<h2>Kayıtlı Kişiler</h2>
+<div id="liste"></div>
+</div>
+
+<script>
+
+let kisiler = JSON.parse(localStorage.getItem("kisiler")) || [];
+
+function goster(){
+
+let alan=document.getElementById("liste");
+
+alan.innerHTML="";
+
+kisiler.forEach((k,i)=>{
+
+alan.innerHTML += `
+<div style="padding:10px;border-bottom:1px solid #333;">
+<b>${k.isim}</b><br>
+${k.kategori}
+</div>
+`;
+
+});
+
+}
+
+function ekle(){
+
+let kisi={
+isim:document.getElementById("isim").value,
+dogum:document.getElementById("dogum").value,
+olum:document.getElementById("olum").value,
+kategori:document.getElementById("kategori").value
+};
+
+kisiler.push(kisi);
+
+localStorage.setItem("kisiler",JSON.stringify(kisiler));
+
+goster();
+
+document.getElementById("isim").value="";
+document.getElementById("dogum").value="";
+document.getElementById("olum").value="";
+}
+
+goster();
+
+</script>
+
+</body>
+</html>
